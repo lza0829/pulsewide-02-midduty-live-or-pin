@@ -1,6 +1,7 @@
 #!/bin/sh
 set -e
 ROOT="$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)"
+. "$ROOT/scripts/_toolenv.sh"
 OUT="$ROOT/data/runs"
 mkdir -p "$OUT"
 cd "$ROOT"

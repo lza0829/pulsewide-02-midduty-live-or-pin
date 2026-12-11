@@ -1,10 +1,9 @@
 #!/bin/sh
+# 中途改册五档台账：按持久化生效时机（mid_live/mid_pin）编译跑 tb_pwm_mid_timing，
+# 由 harness/mid_timing.py 做策略预言核对并写出 data/runs/mid_timing.json。
+# 旧的单烟测 tb_pwm_mid.v 仍保留在 tb/，不再作为本页口径。
 set -e
 ROOT="$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)"
-OUT="$ROOT/data/runs"
-mkdir -p "$OUT"
+. "$ROOT/scripts/_toolenv.sh"
 cd "$ROOT"
-RTL="rtl/period_counter.v rtl/duty_compare.v rtl/deadtime_insert.v rtl/edge_stamp.v rtl/mid_reload.v rtl/dual_channel.v rtl/fault_sticky.v rtl/batch_pack.v rtl/pwm_shaper.v rtl/pwm_top.v"
-iverilog -g2012 -I rtl -o "$OUT/mid.vvp" $RTL tb/tb_pwm_mid.v
-vvp "$OUT/mid.vvp" | tee "$OUT/mid.log"
-grep -q "TB_PASS" "$OUT/mid.log"
+python3 -I harness/mid_timing.py run

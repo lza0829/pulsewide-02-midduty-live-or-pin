@@ -25,6 +25,9 @@ module pwm_top (
     wire [7:0] duty_live;
     wire [7:0] count;
     wire       wrap;
+    // 回绕边界事件：计数停在期末拍（count==period-1）的这一拍为真，
+    // 下一个时钟沿计数归 0；供“钉到回绕”策略在同一边界提交新占空。
+    wire       wrap_tick = enable && (count >= (period_live - 8'd1));
     wire       raw_high;
     wire       out_high;
     wire       out_low;
@@ -32,6 +35,7 @@ module pwm_top (
     mid_reload u_mid (
         .clk(clk), .rst_n(rst_n), .load_pulse(load_pulse),
         .period_in(period_cfg), .duty_in(duty_cfg),
+        .wrap_tick(wrap_tick),
         .period_live(period_live), .duty_live(duty_live)
     );
 

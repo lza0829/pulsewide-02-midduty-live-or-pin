@@ -1,0 +1,9 @@
+{
+  "policy": "mid_duty_timing",
+  "mode": "mid_pin",
+  "label": "钉到回绕",
+  "rule": "本圈高拍集合继续等于修改前旧档；新设定暂存，最快下一圈回绕边界提交后生效。",
+  "period_rewrite": "out_of_scope",
+  "updated_at": "2026-12-11T12:32:57+08:00",
+  "note": ""
+}

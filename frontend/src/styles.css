@@ -170,3 +170,46 @@ th { color: var(--muted); font-weight: 500; }
   }
   .brandmark { font-size: 1.6rem; letter-spacing: 0.08em; }
 }
+
+/* ===== 中途改册：生效时机切换与多表台账 ===== */
+.panel-tools { flex-wrap: wrap; align-items: center; }
+.mode-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  flex: 1 1 auto;
+}
+.mode-switch-label { font-size: 0.85rem; color: var(--muted); }
+.mode-switch .seg {
+  font-size: 0.85rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+}
+.mode-switch .seg.active {
+  background: var(--slate);
+  border-color: var(--slate);
+  color: #f3f6f9;
+}
+.mode-switch .flip-btn {
+  font-size: 0.85rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 3px;
+  border-color: var(--amber);
+  color: #7a4a17;
+  background: var(--amber-soft);
+}
+.switch-hint { font-size: 0.82rem; color: var(--muted); }
+.chip.mode-mid_live { background: rgba(44, 59, 78, 0.12); color: var(--slate); }
+.chip.mode-mid_pin { background: rgba(196, 123, 45, 0.18); color: #7a4a17; }
+.tablewrap { margin-top: 0.9rem; overflow-x: auto; }
+.table-title {
+  margin: 0.2rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--slate);
+  font-family: var(--font-body);
+}
+.tablewrap table { margin-top: 0.35rem; }
+.tablewrap td { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tablewrap td:first-child { white-space: normal; min-width: 11rem; }
